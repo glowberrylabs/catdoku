@@ -14,7 +14,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +34,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -191,18 +190,7 @@ private fun CellContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(2.dp)
-            .then(
-                if (isHint) {
-                    Modifier.border(
-                        width = 2.dp,
-                        color = RegionPalette.gold.copy(alpha = hintAlpha),
-                        shape = RoundedCornerShape(14.dp)
-                    )
-                } else {
-                    Modifier
-                }
-            ),
+            .padding(2.dp),
         contentAlignment = Alignment.Center
     ) {
         if (regionLettersEnabled && showRegionLetter) {
@@ -213,6 +201,38 @@ private fun CellContent(
         }
         CatMark(visible = mark == CellMark.CAT)
         NoteMark(mark = mark, isAutoMarked = isAutoMarked)
+        if (isHint) {
+            HintRing(
+                hintAlpha = hintAlpha,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+    }
+}
+
+@Composable
+private fun HintRing(hintAlpha: Float, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val cell = size.minDimension
+        val haloWidth = (cell * 0.06f).coerceAtLeast(3.dp.toPx())
+        val ringWidth = (cell * 0.03f).coerceAtLeast(1.5.dp.toPx())
+        val corner = CornerRadius(cell * 0.16f)
+        val inset = haloWidth / 2f
+        val ringSize = Size(size.width - haloWidth, size.height - haloWidth)
+        drawRoundRect(
+            color = RegionPalette.backgroundTop.copy(alpha = 0.72f),
+            topLeft = Offset(inset, inset),
+            size = ringSize,
+            cornerRadius = corner,
+            style = Stroke(width = haloWidth)
+        )
+        drawRoundRect(
+            color = RegionPalette.gold.copy(alpha = hintAlpha),
+            topLeft = Offset(inset, inset),
+            size = ringSize,
+            cornerRadius = corner,
+            style = Stroke(width = ringWidth)
+        )
     }
 }
 
