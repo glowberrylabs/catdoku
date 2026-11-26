@@ -14,7 +14,8 @@ data class PuzzleUiState(
     val todayEpochDay: Long = 0,
     val showRules: Boolean = false,
     val showSettings: Boolean = false,
-    val showPause: Boolean = false
+    val showPause: Boolean = false,
+    val showResetConfirm: Boolean = false
 ) {
 
     val nextLevelNumber: Int?

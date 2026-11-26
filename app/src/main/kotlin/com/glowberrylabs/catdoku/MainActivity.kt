@@ -39,6 +39,7 @@ import com.glowberrylabs.catdoku.ui.GameActions
 import com.glowberrylabs.catdoku.ui.GameScreen
 import com.glowberrylabs.catdoku.ui.MenuActions
 import com.glowberrylabs.catdoku.ui.MenuScreen
+import com.glowberrylabs.catdoku.ui.ResetActions
 import com.glowberrylabs.catdoku.ui.ResultActions
 import com.glowberrylabs.catdoku.ui.RulesActions
 import com.glowberrylabs.catdoku.ui.SettingsActions
@@ -129,7 +130,8 @@ private data class AppActionSet(
     val menu: MenuActions,
     val settings: SettingsActions,
     val rules: RulesActions,
-    val result: ResultActions
+    val result: ResultActions,
+    val reset: ResetActions
 )
 
 @Composable
@@ -153,7 +155,8 @@ private fun rememberAppActions(viewModel: PuzzleViewModel): AppActionSet = AppAc
             onContinue = viewModel::continueLevel,
             onDaily = viewModel::openDaily,
             onOpenRules = viewModel::openRules,
-            onOpenSettings = viewModel::openSettings
+            onOpenSettings = viewModel::openSettings,
+            onResetLevels = viewModel::openResetLevels
         )
     },
     settings = remember(viewModel) {
@@ -174,6 +177,12 @@ private fun rememberAppActions(viewModel: PuzzleViewModel): AppActionSet = AppAc
             onRetry = viewModel::restart,
             onQuitToMenu = viewModel::quitToMenu
         )
+    },
+    reset = remember(viewModel) {
+        ResetActions(
+            onConfirm = viewModel::resetLevels,
+            onCancel = viewModel::cancelResetLevels
+        )
     }
 )
 
@@ -183,7 +192,11 @@ private fun AppContent(state: PuzzleUiState, viewModel: PuzzleViewModel) {
     val status = state.puzzleState?.status
     val resultVisible = state.screen == AppScreen.GAME &&
         (status == PuzzleStatus.SOLVED || status == PuzzleStatus.FAILED)
-    val overlayVisible = state.showRules || state.showSettings || state.showPause || resultVisible
+    val overlayVisible = state.showRules ||
+        state.showSettings ||
+        state.showPause ||
+        state.showResetConfirm ||
+        resultVisible
 
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -207,7 +220,8 @@ private fun AppContent(state: PuzzleUiState, viewModel: PuzzleViewModel) {
             gameActions = actions.game,
             settingsActions = actions.settings,
             rulesActions = actions.rules,
-            resultActions = actions.result
+            resultActions = actions.result,
+            resetActions = actions.reset
         )
     }
 }

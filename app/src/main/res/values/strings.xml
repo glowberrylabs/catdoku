@@ -30,6 +30,11 @@
     <string name="level_progress">%1$d of %2$d levels solved</string>
     <string name="all_levels_solved">All levels solved</string>
     <string name="all_levels_complete_body">Every bundled level is solved. The daily puzzle is still here.</string>
+    <string name="reset_levels">Reset levels</string>
+    <string name="reset_levels_title">Reset level progress?</string>
+    <string name="reset_levels_body">This clears your level progress and starts again at level 1. Your daily streak, daily solves, hints, and settings stay. This cannot be undone.</string>
+    <string name="reset_levels_confirm">Reset levels</string>
+    <string name="reset_levels_cancel">Keep my progress</string>
     <string name="how_to_play">How to play</string>
     <string name="settings">Settings</string>
     <string name="stat_levels">Levels</string>

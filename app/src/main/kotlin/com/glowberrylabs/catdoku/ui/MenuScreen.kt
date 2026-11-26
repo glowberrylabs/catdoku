@@ -172,7 +172,14 @@ private fun MenuPanel(uiState: PuzzleUiState, actions: MenuActions) {
     Spacer(modifier = Modifier.height(20.dp))
     if (uiState.allLevelsComplete) {
         CompletionCard()
-        Spacer(modifier = Modifier.height(12.dp))
+        TextButton(onClick = actions.onResetLevels) {
+            Text(
+                text = stringResource(R.string.reset_levels),
+                style = MaterialTheme.typography.labelSmall,
+                color = RegionPalette.muted.copy(alpha = 0.55f)
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
     }
     StatsRow(uiState = uiState)
 }

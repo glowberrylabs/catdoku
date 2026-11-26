@@ -1,8 +1,10 @@
 package com.glowberrylabs.catdoku.game
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LevelAndDailyTest {
@@ -35,6 +37,17 @@ class LevelAndDailyTest {
         assertEquals(1, LevelRamp.nextLevelNumber(pack, highestSolvedLevel = 0))
         assertEquals(2, LevelRamp.nextLevelNumber(pack, highestSolvedLevel = 1))
         assertNull(LevelRamp.nextLevelNumber(pack, highestSolvedLevel = 2))
+    }
+
+    @Test
+    fun allLevelsSolvedRequiresFullPack() {
+        val pack = PuzzlePack(
+            levels = listOf(testPuzzle(), testPuzzle()),
+            dailies = listOf(testPuzzle())
+        )
+
+        assertFalse(LevelRamp.allLevelsSolved(pack, highestSolvedLevel = 1))
+        assertTrue(LevelRamp.allLevelsSolved(pack, highestSolvedLevel = 2))
     }
 
     @Test

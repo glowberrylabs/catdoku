@@ -121,7 +121,12 @@ class PuzzleViewModel(
     fun pause() {
         val state = _uiState.value
         if (state.screen != AppScreen.GAME) return
-        _uiState.value = state.copy(showPause = true, showRules = false, showSettings = false)
+        _uiState.value = state.copy(
+            showPause = true,
+            showRules = false,
+            showSettings = false,
+            showResetConfirm = false
+        )
     }
 
     fun resume() {
@@ -132,7 +137,8 @@ class PuzzleViewModel(
         _uiState.value = _uiState.value.copy(
             showRules = true,
             showSettings = false,
-            showPause = false
+            showPause = false,
+            showResetConfirm = false
         )
     }
 
@@ -144,12 +150,42 @@ class PuzzleViewModel(
         _uiState.value = _uiState.value.copy(
             showSettings = true,
             showRules = false,
-            showPause = false
+            showPause = false,
+            showResetConfirm = false
         )
     }
 
     fun closeSettings() {
         _uiState.value = _uiState.value.copy(showSettings = false)
+    }
+
+    fun openResetLevels() {
+        val state = _uiState.value
+        if (!state.allLevelsComplete) return
+        _uiState.value = state.copy(
+            showResetConfirm = true,
+            showRules = false,
+            showSettings = false,
+            showPause = false
+        )
+    }
+
+    fun cancelResetLevels() {
+        _uiState.value = _uiState.value.copy(showResetConfirm = false)
+    }
+
+    fun resetLevels() {
+        val state = _uiState.value
+        if (!LevelRamp.allLevelsSolved(pack, store.highestSolvedLevel())) {
+            _uiState.value = state.copy(showResetConfirm = false)
+            return
+        }
+        store.resetLevelProgress()
+        _uiState.value = state.copy(
+            puzzleState = null,
+            progress = progressSummary(),
+            showResetConfirm = false
+        )
     }
 
     fun toggleSound() {
@@ -221,6 +257,7 @@ class PuzzleViewModel(
     fun onBack(): Boolean {
         val state = _uiState.value
         when {
+            state.showResetConfirm -> cancelResetLevels()
             state.showRules -> closeRules()
             state.showSettings -> closeSettings()
             state.showPause -> resume()

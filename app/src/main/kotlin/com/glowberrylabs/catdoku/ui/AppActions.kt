@@ -19,8 +19,11 @@ data class MenuActions(
     val onContinue: () -> Unit,
     val onDaily: () -> Unit,
     val onOpenRules: () -> Unit,
-    val onOpenSettings: () -> Unit
+    val onOpenSettings: () -> Unit,
+    val onResetLevels: () -> Unit
 )
+
+data class ResetActions(val onConfirm: () -> Unit, val onCancel: () -> Unit)
 
 data class SettingsActions(
     val onToggleSound: () -> Unit,

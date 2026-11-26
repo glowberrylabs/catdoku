@@ -12,4 +12,6 @@ object LevelRamp {
         val next = (highestSolvedLevel + 1).coerceAtLeast(1)
         return if (next > pack.levels.size) null else next
     }
+
+    fun allLevelsSolved(pack: PuzzlePack, highestSolvedLevel: Int): Boolean = highestSolvedLevel >= pack.levels.size
 }

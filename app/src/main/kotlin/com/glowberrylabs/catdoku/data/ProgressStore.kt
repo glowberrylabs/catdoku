@@ -76,6 +76,14 @@ class ProgressStore(context: Context) {
         preferences.edit().remove(KEY_LEVEL_BOARD).apply()
     }
 
+    fun resetLevelProgress() {
+        preferences.edit()
+            .remove(KEY_HIGHEST_SOLVED_LEVEL)
+            .remove(KEY_TOTAL_SOLVED)
+            .remove(KEY_LEVEL_BOARD)
+            .apply()
+    }
+
     fun dailyBoard(): String? = preferences.getString(KEY_DAILY_BOARD, null)
 
     fun saveDailyBoard(value: String) {

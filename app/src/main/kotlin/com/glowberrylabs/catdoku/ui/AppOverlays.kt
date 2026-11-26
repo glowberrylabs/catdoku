@@ -73,6 +73,7 @@ fun AppOverlays(
     settingsActions: SettingsActions,
     rulesActions: RulesActions,
     resultActions: ResultActions,
+    resetActions: ResetActions,
     modifier: Modifier = Modifier
 ) {
     val puzzleState = uiState.puzzleState
@@ -89,6 +90,9 @@ fun AppOverlays(
     }
     OverlayHost(visible = uiState.showPause, modifier = modifier) {
         PauseCard(actions = gameActions)
+    }
+    OverlayHost(visible = uiState.showResetConfirm, modifier = modifier) {
+        ResetLevelsCard(actions = resetActions)
     }
     OverlayHost(
         visible = inGame && puzzleState?.status == PuzzleStatus.SOLVED,
@@ -429,6 +433,45 @@ private fun PauseCard(actions: GameActions) {
                 color = RegionPalette.coral
             )
         }
+    }
+}
+
+@Composable
+private fun ResetLevelsCard(actions: ResetActions) {
+    OverlayCard {
+        Text(
+            text = stringResource(R.string.reset_levels_title),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Black,
+            color = RegionPalette.ink,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = stringResource(R.string.reset_levels_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = RegionPalette.muted,
+            textAlign = TextAlign.Center
+        )
+        Button(
+            onClick = actions.onConfirm,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(50),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = RegionPalette.coral,
+                contentColor = RegionPalette.backgroundTop
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.reset_levels_confirm),
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+        SecondaryButton(
+            text = stringResource(R.string.reset_levels_cancel),
+            onClick = actions.onCancel
+        )
     }
 }
 
